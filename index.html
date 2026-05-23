@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Resumo do Dia</title>
+
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap"
+rel="stylesheet">
+
+<style>
+
+/* ========================= */
+/* RESET */
+/* ========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    font-size:clamp(12px,1.8vw,18px);
+}
+
+body{
+
+    background:
+    linear-gradient(rgba(0,20,70,0.75),
+    rgba(0,20,70,0.75)),
+    url('https://i.imgur.com/3ZQ3Z6Q.jpeg');
+
+    background-size:cover;
+    background-position:center;
+
+    width:100%;
+    min-height:100vh;
+
+    overflow-x:hidden;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:
+    max(10px,env(safe-area-inset-top))
+    max(10px,env(safe-area-inset-right))
+    max(10px,env(safe-area-inset-bottom))
+    max(10px,env(safe-area-inset-left));
+}
+
+/* ========================= */
+/* APP */
+/* ========================= */
+
+.app{
+
+    width:100%;
+    max-width:430px;
+
+    background:#f5f7fb;
+
+    border-radius:
+    clamp(20px,5vw,35px);
+
+    overflow:hidden;
+
+    border:4px solid #0d4dff;
+
+    box-shadow:
+    0 15px 40px rgba(0,0,0,0.5);
+}
+
+/* ========================= */
+/* TOPO */
+/* ========================= */
+
+.topo{
+
+    background:
+    linear-gradient(to bottom,
+    #29a2ff,
+    #003cff);
+
+    color:white;
+
+    text-align:center;
+
+    padding:
+    clamp(22px,6vw,35px)
+    clamp(15px,4vw,20px)
+    clamp(18px,5vw,25px);
+}
+
+.topo h1{
+
+    font-size:
+    clamp(2rem,8vw,3rem);
+
+    line-height:1.1;
+
+    font-weight:800;
+}
+
+.topo p{
+
+    margin-top:5px;
+
+    font-size:
+    clamp(0.9rem,4vw,1.3rem);
+
+    font-weight:600;
+}
+
+.data{
+
+    margin-top:15px;
+
+    font-size:
+    clamp(0.8rem,3vw,1rem);
+
+    opacity:0.95;
+}
+
+/* ========================= */
+/* CONTEÚDO */
+/* ========================= */
+
+.conteudo{
+
+    padding:
+    clamp(15px,4vw,22px);
+}
+
+/* ========================= */
+/* CARDS */
+/* ========================= */
+
+.card-item{
+
+    background:white;
+
+    border-radius:
+    clamp(16px,4vw,22px);
+
+    padding:
+    clamp(14px,4vw,18px);
+
+    margin-bottom:18px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    gap:10px;
+
+    box-shadow:
+    0 5px 15px rgba(0,0,0,0.08);
+}
+
+.info{
+
+    display:flex;
+    align-items:center;
+
+    gap:
+    clamp(8px,3vw,14px);
+
+    width:60%;
+}
+
+.icone{
+
+    font-size:
+    clamp(1.3rem,6vw,2rem);
+}
+
+.texto{
+
+    font-size:
+    clamp(0.9rem,3.8vw,1.1rem);
+
+    line-height:1.2;
+
+    font-weight:600;
+
+    color:#222;
+}
+
+/* ========================= */
+/* INPUTS */
+/* ========================= */
+
+input{
+
+    width:
+    clamp(80px,25vw,120px);
+
+    height:
+    clamp(45px,12vw,58px);
+
+    border-radius:
+    clamp(10px,3vw,15px);
+
+    border:2px solid #ddd;
+
+    background:#f8f8f8;
+
+    text-align:center;
+
+    font-size:
+    clamp(1rem,5vw,1.6rem);
+
+    font-weight:700;
+
+    outline:none;
+}
+
+input:focus{
+
+    border-color:#005dff;
+
+    background:white;
+}
+
+.compra{
+    color:red;
+}
+
+.venda{
+    color:#00aa33;
+}
+
+/* ========================= */
+/* LUCRO */
+/* ========================= */
+
+.lucro-box{
+
+    background:
+    linear-gradient(to bottom,
+    #ffe85d,
+    #ffd420);
+
+    border-radius:
+    clamp(18px,5vw,25px);
+
+    padding:
+    clamp(16px,5vw,24px);
+
+    margin-top:10px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    flex-wrap:wrap;
+
+    gap:10px;
+
+    box-shadow:
+    0 8px 20px rgba(0,0,0,0.12);
+}
+
+.lucro-box h2{
+
+    font-size:
+    clamp(1.1rem,5vw,1.8rem);
+
+    color:#0037aa;
+}
+
+#lucro{
+
+    font-size:
+    clamp(1.8rem,7vw,3rem);
+
+    color:#00aa33;
+
+    font-weight:800;
+}
+
+/* ========================= */
+/* BOTÕES */
+/* ========================= */
+
+.btn{
+
+    width:100%;
+
+    height:
+    clamp(58px,16vw,78px);
+
+    border:none;
+
+    border-radius:
+    clamp(16px,5vw,22px);
+
+    margin-top:20px;
+
+    color:white;
+
+    font-size:
+    clamp(1.3rem,6vw,2.1rem);
+
+    font-weight:800;
+
+    cursor:pointer;
+
+    transition:0.2s;
+}
+
+.btn:hover{
+
+    transform:scale(1.02);
+}
+
+.salvar{
+
+    background:
+    linear-gradient(to bottom,
+    #20ff38,
+    #00b812);
+
+    border-bottom:8px solid #008f10;
+}
+
+.abrir{
+
+    background:
+    linear-gradient(to bottom,
+    #2b8dff,
+    #004cff);
+
+    border-bottom:8px solid #0034aa;
+}
+
+/* ========================= */
+/* POPUP */
+/* ========================= */
+
+.popup{
+
+    position:fixed;
+
+    top:50%;
+    left:50%;
+
+    transform:
+    translate(-50%,-50%);
+
+    width:min(90%,340px);
+
+    background:white;
+
+    border-radius:
+    clamp(18px,5vw,25px);
+
+    padding:
+    clamp(20px,6vw,30px);
+
+    text-align:center;
+
+    box-shadow:
+    0 15px 40px rgba(0,0,0,0.4);
+
+    display:none;
+
+    z-index:999;
+}
+
+.check{
+
+    font-size:60px;
+}
+
+.popup h1{
+
+    margin-top:10px;
+
+    color:#00aa22;
+
+    font-size:
+    clamp(1.5rem,6vw,2rem);
+}
+
+.popup p{
+
+    margin-top:10px;
+
+    color:#555;
+
+    font-size:
+    clamp(0.9rem,4vw,1rem);
+}
+
+.popup button{
+
+    width:100%;
+
+    height:
+    clamp(48px,13vw,55px);
+
+    margin-top:20px;
+
+    border:none;
+
+    border-radius:15px;
+
+    background:#00b812;
+
+    color:white;
+
+    font-size:
+    clamp(1rem,5vw,1.4rem);
+
+    font-weight:700;
+
+    cursor:pointer;
+}
+
+@media (max-width:360px){
+
+    .card-item{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+    }
+
+    .info{
+        width:100%;
+    }
+
+    input{
+        width:100%;
+    }
+
+    .lucro-box{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+    }
+
+    #lucro{
+
+        width:100%;
+
+        text-align:left;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="app">
+
+<div class="topo">
+
+<h1>RESUMO DO DIA</h1>
+
+<p id="nomeArquivo">
+ANOTAÇÕES
+</p>
+
+<div class="data"
+id="dataAtual"></div>
+
+</div>
+
+<div class="conteudo">
+
+<div class="card-item">
+
+<div class="info">
+
+<div class="icone">👥</div>
+
+<div class="texto">
+Cliente total
+</div>
+
+</div>
+
+<input type="number"
+id="clientes">
+
+</div>
+
+<div class="card-item">
+
+<div class="info">
+
+<div class="icone">🍔</div>
+
+<div class="texto">
+Número total de alimentos vendidos
+</div>
+
+</div>
+
+<input type="number"
+id="alimentos">
+
+</div>
+
+<div class="card-item">
+
+<div class="info">
+
+<div class="icone">🛒</div>
+
+<div class="texto">
+Total de compras
+</div>
+
+</div>
+
+<input type="number"
+class="compra"
+id="compras"
+step="0.01">
+
+</div>
+
+<div class="card-item">
+
+<div class="info">
+
+<div class="icone">💵</div>
+
+<div class="texto">
+Vendas totais
+</div>
+
+</div>
+
+<input type="number"
+class="venda"
+id="vendas"
+step="0.01">
+
+</div>
+
+<div class="lucro-box">
+
+<h2>Lucro total</h2>
+
+<h1 id="lucro">
+R$ 0,00
+</h1>
+
+</div>
+
+<button class="btn salvar"
+onclick="confirmarLucro()">
+
+💾 SALVAR
+
+</button>
+
+<button class="btn abrir"
+onclick="abrirArquivo()">
+
+📂 ABRIR
+
+</button>
+
+</div>
+
+</div>
+
+<div class="popup"
+id="popup">
+
+<div class="check">
+✅
+</div>
+
+<h1>
+Salvo com sucesso!
+</h1>
+
+<p>
+Arquivo salvo na pasta do aplicativo.
+</p>
+
+<button onclick="fecharPopup()">
+OK
+</button>
+
+</div>
+
+<script>
+
+/* ========================= */
+/* INPUTS */
+/* ========================= */
+
+const inputs =
+document.querySelectorAll('input');
+
+inputs.forEach(input=>{
+
+    input.addEventListener(
+    'input',
+    calcularLucro
+    );
+});
+
+/* ========================= */
+/* CALCULAR LUCRO */
+/* ========================= */
+
+function calcularLucro(){
+
+    const compras =
+    parseFloat(
+    document.getElementById(
+    'compras').value
+    ) || 0;
+
+    const vendas =
+    parseFloat(
+    document.getElementById(
+    'vendas').value
+    ) || 0;
+
+    const lucro =
+    vendas - compras;
+
+    const lucroElemento =
+    document.getElementById(
+    'lucro'
+    );
+
+    lucroElemento.innerText =
+    'R$ ' +
+    lucro.toFixed(2)
+    .replace('.',',');
+
+    if(lucro < 0){
+
+        lucroElemento.style.color =
+        'red';
+
+    }else{
+
+        lucroElemento.style.color =
+        '#00aa33';
+    }
+}
+
+/* ========================= */
+/* SALVAR */
+/* ========================= */
+
+async function confirmarLucro(){
+
+try{
+
+const nome =
+prompt(
+'Digite o nome do arquivo:'
+);
+
+if(!nome) return;
+
+const dados = {
+
+clientes:
+document.getElementById(
+'clientes').value,
+
+alimentos:
+document.getElementById(
+'alimentos').value,
+
+compras:
+document.getElementById(
+'compras').value,
+
+vendas:
+document.getElementById(
+'vendas').value,
+
+lucro:
+document.getElementById(
+'lucro').innerText
+};
+
+const conteudo = JSON.stringify(
+dados,
+null,
+2
+);
+
+const blob = new Blob(
+[conteudo],
+{type:'application/json'}
+);
+
+/* ESCOLHER RAIZ */
+
+const raiz =
+await window.showDirectoryPicker();
+
+/* PASTA APP */
+
+const pastaApp =
+await raiz.getDirectoryHandle(
+'ResumoDoDia',
+{create:true}
+);
+
+/* PASTA ARQUIVO */
+
+const pastaArquivo =
+await pastaApp.getDirectoryHandle(
+nome,
+{create:true}
+);
+
+/* ARQUIVO */
+
+const arquivo =
+await pastaArquivo.getFileHandle(
+`${nome}.json`,
+{create:true}
+);
+
+const writable =
+await arquivo.createWritable();
+
+await writable.write(blob);
+
+await writable.close();
+
+/* LOCAL STORAGE */
+
+localStorage.setItem(
+nome,
+JSON.stringify(dados)
+);
+
+/* POPUP */
+
+document.getElementById(
+'popup'
+).style.display='block';
+
+}catch(erro){
+
+console.error(erro);
+
+alert(
+'Erro ao salvar arquivo.'
+);
+}
+
+}
+
+/* ========================= */
+/* ABRIR */
+/* ========================= */
+
+async function abrirArquivo(){
+
+try{
+
+/* ESCOLHER RAIZ */
+
+const raiz =
+await window.showDirectoryPicker();
+
+/* PASTA APP */
+
+const pastaApp =
+await raiz.getDirectoryHandle(
+'ResumoDoDia'
+);
+
+/* NOME */
+
+const nome =
+prompt(
+'Digite o nome do arquivo salvo:'
+);
+
+if(!nome) return;
+
+/* PASTA */
+
+const pastaArquivo =
+await pastaApp.getDirectoryHandle(
+nome
+);
+
+/* ARQUIVO */
+
+const arquivoHandle =
+await pastaArquivo.getFileHandle(
+`${nome}.json`
+);
+
+const arquivo =
+await arquivoHandle.getFile();
+
+const texto =
+await arquivo.text();
+
+const dados =
+JSON.parse(texto);
+
+/* PREENCHER */
+
+document.getElementById(
+'clientes'
+).value = dados.clientes;
+
+document.getElementById(
+'alimentos'
+).value = dados.alimentos;
+
+document.getElementById(
+'compras'
+).value = dados.compras;
+
+document.getElementById(
+'vendas'
+).value = dados.vendas;
+
+document.getElementById(
+'nomeArquivo'
+).innerText = nome;
+
+calcularLucro();
+
+}catch(erro){
+
+console.error(erro);
+
+alert(
+'Arquivo não encontrado.'
+);
+}
+
+}
+
+/* ========================= */
+/* FECHAR POPUP */
+/* ========================= */
+
+function fecharPopup(){
+
+document.getElementById(
+'popup'
+).style.display='none';
+}
+
+/* ========================= */
+/* DATA */
+/* ========================= */
+
+const hoje = new Date();
+
+document.getElementById(
+'dataAtual'
+).innerText =
+
+hoje.toLocaleDateString(
+'pt-BR',
+{
+weekday:'long',
+day:'2-digit',
+month:'long',
+year:'numeric'
+}
+);
+
+</script>
+
+</body>
+</html>
